@@ -198,7 +198,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
           "name": "What else has he built?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A self-hosted Ubuntu server running 15+ Docker services behind Caddy and Tailscale, the open-source Matinee client for Letterboxd on iOS 6, the iOS 6 apps and tweaks he keeps alive (documented on his personal site at kerthmfy.github.io/thegoat), and his debut album Trajectories."
+            "text": "A self-hosted Ubuntu server running 15+ Docker services behind Caddy and Tailscale, the open-source Matinee client for Letterboxd on iOS 6, the iOS 6 apps and tweaks he keeps alive, and his debut album Trajectories."
           }
         }
       ]
@@ -249,7 +249,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
   --text:           #0b0f33;
   --text-muted:     #4a5c74;
-  --text-faint:     #8a9fb2;
+  --text-faint:     #5d6d80;
   --text-inverse:   #f1f7f9;
 
   --primary:        #285c85;
@@ -280,7 +280,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
   --text:           #e8f2f6;
   --text-muted:     #9db3c6;
-  --text-faint:     #5d7392;
+  --text-faint:     #7f94ae;
   --text-inverse:   #080b26;
 
   --primary:        #87c2d6;
@@ -1609,7 +1609,7 @@ nav.scrolled { height: 48px; }
 .term-dots i:nth-child(3)::after { content: "+"; }
 .term-dots:hover i::after { opacity: 1; }
 .term-bar-title { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.term-bar-shell { text-align: right; color: var(--term-faint); }
+.term-bar-shell { text-align: right; color: var(--term-faint); white-space: nowrap; }
 .term-body { padding: clamp(22px, 3.4vw, 42px); position: relative; }
 
 /* ─── 6. HERO ─── */
@@ -1859,7 +1859,6 @@ footer {
   display: flex; align-items: center; justify-content: space-between;
   gap: var(--space-4) var(--space-8); flex-wrap: wrap;
 }
-.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .credit {
   margin-top: var(--space-6);
   padding-top: var(--space-4);
@@ -2872,6 +2871,7 @@ dialog.cmdk::backdrop {
   padding: var(--space-4) var(--space-5);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
+.faq-item:hover { border-color: color-mix(in oklab, var(--primary) 30%, transparent); }
 .faq-item[open] {
   border-color: color-mix(in oklab, var(--primary) 40%, transparent);
   box-shadow: var(--shadow-sm);
@@ -2893,6 +2893,17 @@ dialog.cmdk::backdrop {
   color: var(--primary);
   flex: none;
 }
+.faq-item summary::after {
+  content: "+";
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--text-faint);
+  transition: color var(--transition), transform var(--transition);
+}
+.faq-item[open] summary::after { content: "\2212"; color: var(--primary); }
+.faq-item summary:hover::after { color: var(--primary); }
 .faq-item summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .faq-item p {
   margin: var(--space-3) 0 0;
@@ -2900,6 +2911,17 @@ dialog.cmdk::backdrop {
   color: var(--text-muted);
   font-size: var(--text-sm);
   line-height: 1.65;
+}
+.faq-item p a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.faq-item p a:hover {
+  color: var(--primary-hover);
+  text-decoration-color: currentColor;
 }
 
 </style>
@@ -3400,7 +3422,7 @@ dialog.cmdk::backdrop {
 <section id="faq">
   <div class="container has-rail">
     <div class="section-rail">
-  <p class="eyebrow reveal"><span class="term-path" aria-hidden="true">kerth@portfolio:~$</span> <span class="term-cmd-text">grep -i ./faq.txt</span></p>
+  <p class="eyebrow reveal"><span class="term-path" aria-hidden="true">kerth@portfolio:~$</span> <span class="term-cmd-text">cat ./faq.txt</span></p>
       <h2 class="section-heading reveal">Common <em>questions</em></h2>
   </div>
     <div class="faq-list reveal">
@@ -3432,7 +3454,7 @@ dialog.cmdk::backdrop {
 
       <details class="faq-item">
         <summary>What else has he built?</summary>
-        <p>A self-hosted Ubuntu server running 15+ Docker services behind Caddy and Tailscale, the open-source <a href="https://github.com/kerthmfy/Matinee-ios6" target="_blank" rel="noopener noreferrer">Matinee</a> client for Letterboxd on iOS 6, the iOS 6 apps and tweaks he keeps alive on his <a href="https://kerthmfy.github.io/thegoat/" target="_blank" rel="noopener noreferrer">personal site</a>, and his debut album <em>Trajectories</em>.</p>
+        <p>A self-hosted Ubuntu server running 15+ Docker services behind Caddy and Tailscale, the open-source <a href="https://github.com/kerthmfy/Matinee-ios6" target="_blank" rel="noopener noreferrer">Matinee</a> client for Letterboxd on iOS 6, the iOS 6 apps and tweaks he keeps alive, and his debut album <em>Trajectories</em>.</p>
       </details>
 
     </div>
@@ -3490,11 +3512,6 @@ dialog.cmdk::backdrop {
 <footer>
   <div class="footer-row">
     <span>© 2026 Kerth Michael Yadao · Manila, Philippines</span>
-    <div class="footer-links">
-      <a href="https://kerthmfy.github.io/thegoat/" target="_blank" rel="noopener noreferrer">personal site</a>
-      <a href="https://www.linkedin.com/in/kerthfyadao" target="_blank" rel="noopener noreferrer">linkedin</a>
-      <a href="https://www.onlinejobs.ph/jobseekers/info/4385588" target="_blank" rel="noopener noreferrer">onlinejobs.ph</a>
-    </div>
   </div>
   <p class="credit">Icons by <a href="https://pixelarticons.com/" target="_blank" rel="noopener noreferrer">Pixelarticons</a> (MIT).</p>
 </footer>
@@ -3998,6 +4015,7 @@ if (ham && menu) {
     { name: 'work',         keys: 'projects matinee samples',   desc: 'what I have actually shipped',      run: function(){ go('projects'); } },
     { name: 'experience',   keys: 'timeline jobs history',      desc: 'two years, the short version',      run: function(){ go('experience'); } },
     { name: 'services',     keys: 'offer support help',         desc: 'what I do all day',                 run: function(){ go('services'); } },
+    { name: 'faq',          keys: 'questions answers common',   desc: 'the short answers',                 run: function(){ go('faq'); } },
     { name: 'music',        keys: 'bandcamp album matinee',     desc: 'the player at the bottom',          run: function(){ go('music'); } },
     { name: 'tools',        keys: 'stack software kit',         desc: 'the kit I keep sharp',              run: function(){ go('tools'); } },
     { name: 'theme',        keys: 'dark light mode toggle',     desc: 'flip the paper',                    run: function(){ const t = document.querySelector('[data-theme-toggle]'); if (t) t.click(); } },
