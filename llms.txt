@@ -73,8 +73,23 @@
   management (Vaultwarden), DNS-level ad blocking (AdGuard Home) and uptime monitoring.
   Caddy reverse-proxies every service; Tailscale provides secure remote access.
   Stack: Docker, Docker Compose, Portainer, Caddy, Tailscale, Linux/Ubuntu, Bash.
-- Matinee (work in progress): a native Letterboxd client for iOS 6.
-  Stack: Objective-C, iOS 6, UIKit. Source: https://github.com/kerthmfy/Matinee-ios6
+- Synclassic (released, macOS): an all-in-one music manager for the iPod — paste a playlist
+  link from Spotify, YouTube Music or SoundCloud, plug in an iPod, and the songs (covers,
+  lyrics and all) land on it, no iTunes needed.
+  Stack: Python, macOS, yt-dlp. Source: https://github.com/kerthmfy/synclassic
+  Website: https://kerthmfy.github.io/synclassic/
+- Glovesky (work in progress): a private, offline-first vehicle logbook for macOS and
+  Android — services, fuel, costs, income and reminders, stored on your Mac and synced to
+  your phone over local Wi-Fi. No account, no ads, no cloud.
+  Stack: Rust, Kotlin, JavaScript. Source: https://github.com/kerthmfy/glovesky
+- Y-Lite (work in progress): an unofficial Android alternative to Yamaha's Y-Connect app —
+  records rides with GPS, logs fuel, keeps a scooter's history on your own phone, and talks
+  to the scooter's CCU over Bluetooth LE.
+  Stack: Kotlin, Android, Bluetooth LE, OpenStreetMap. Source: https://github.com/kerthmfy/ylite-android
+- iOS 6 apps and tweaks: Marquee (a native Simkl client for iOS 6) and tweaks that answer
+  dead servers from inside the device so old apps work again — UG Revived (Ultimate Guitar
+  Tabs), RE-SPN (ESPN ScoreCenter) and IMDb Revival.
+  Stack: Objective-C, Logos, iOS 6, Cydia. Cydia repo: https://kerthmfy.github.io/repo/
 
 ## Personal site
 
